@@ -1,37 +1,39 @@
-const button = document.getElementById("button");
-let interval;
+function initSimulation() {
+    const button = document.getElementById("button");
+    let interval = null;
 
-if (!button) {
-    throw new Error("Button element not found!");
-}
+    if (!button) {
+        throw new Error("Button element not found!");
+    }
 
-button.addEventListener("click", () => {
-    changeTrafficLights();
     checkInterval();
-});
 
-checkInterval();
-
-function checkInterval() {
-    if (interval !== undefined && interval !== null) {
-        clearInterval(interval);
-        interval = null;
-    }
-
-    interval = setInterval(() => {
+    button.addEventListener("click", () => {
         changeTrafficLights();
-    } , 10000);
-}
+        checkInterval();
+    });
 
-function changeTrafficLights() {
-    if(button.classList.contains("btn-danger")) {
-        button.classList.remove("btn-danger");
-        button.classList.add("btn-warning");
-    } else if (button.classList.contains("btn-warning")) {
-        button.classList.remove("btn-warning");
-        button.classList.add("btn-success");
-    } else if (button.classList.contains("btn-success")) {
-        button.classList.remove("btn-success");
-        button.classList.add("btn-danger");
+    function checkInterval() {
+        if (interval !== null) {
+            clearInterval(interval);
+        }
+
+        interval = setInterval(() => {
+            changeTrafficLights();
+        }, 10000);
+    }
+
+    function changeTrafficLights() {
+        const classes = ["btn-danger", "btn-warning", "btn-success"];
+
+        for (let i = 0; i < classes.length; i++) {
+            if (button.classList.contains(classes[i])) {
+                button.classList.remove(classes[i]);
+                button.classList.add(classes[(i + 1) % classes.length]);
+                break;
+            }
+        }
     }
 }
+
+initSimulation();
